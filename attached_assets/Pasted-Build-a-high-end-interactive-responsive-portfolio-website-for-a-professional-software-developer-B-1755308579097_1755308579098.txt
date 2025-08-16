@@ -1,0 +1,151 @@
+Build a high-end, interactive, responsive portfolio website for a professional software developer: Boniface Chikwado Onoyima. The site should visually demonstrate high-level skill and expertise through design, animations, interactivity, and effects.
+
+💡 Core Requirements:
+
+Highly animated and modern design that demonstrates elite-level software skills.
+
+The cursor should be custom-designed, visually styled, and have hover effects and animations.
+
+Add mouse movement interactivity that responds to cursor position — e.g. floating elements, parallax effects, light-follow effects, etc.
+
+Entire site must be fully responsive across all screen sizes (mobile, tablet, desktop, large monitors).
+
+Blend light sections, dark sections, and well-lit (glassmorphism/bright) components for contrast and modern appeal.
+
+Use a dark/light theme toggle with a smooth animated switch.
+
+🔥 Visual & UX Features:
+
+Use Framer Motion, GSAP, Locomotive Scroll, or AOS for page transitions and scroll-based animations.
+
+Implement animated transitions between sections.
+
+Use hover interactions on buttons, cards, and project showcases.
+
+Use glassmorphism, gradients, shadows, floating elements, and depth layers to give a 3D feel.
+
+The cursor should change shape or behavior on hover (e.g., expand, ripple, morph).
+
+🧠 Site Structure:
+
+Hero Section
+
+Full-screen animated intro
+
+Name: Boniface Chikwado Onoyima
+
+Subtitle: “Creative Software Developer & Backend Engineer”
+
+Dynamic typing or rotating text
+
+Custom animated background (e.g., particles, waves, 3D shapes)
+
+Call-to-action buttons: “Hire Me” | “View Projects” | “Download Resume”
+
+About Me
+
+Brief personal intro
+
+Animated profile picture or avatar
+
+Timeline animation showing journey from education to current roles
+
+Display key soft skills and personality traits
+
+Technical Skills
+
+Category-based layout (Languages, Frameworks, Tools, Concepts)
+
+Animated bars, bubbles, or circular charts for proficiency
+
+Each skill on hover shows related projects or years of experience
+
+Projects
+
+Display up to 6 projects using interactive cards or grids
+
+Each card animated with tilt/parallax and hover effect
+
+Show project name, description, stack used, GitHub link, and preview
+
+Example projects:
+
+Veritas E-campus Platform
+
+Victory Oil & Energy Website
+
+Wikidata Visualization Tool
+
+WDaudiolex Contribution
+
+Experience
+
+Vertical timeline or accordion format
+
+Animated icons for each role
+
+Details:
+
+Software Developer – Veritas University
+
+Web Developer – Victory Oil and Energy Solutions
+
+Executive Virtual Assistant – Wikimedia Nigeria
+
+Internship – Catholic Diocese Education Commission
+
+Education & Certifications
+
+Veritas University – B.Sc. Computer Science
+
+ALX Africa – Backend Software Engineering (99.1% Distinction)
+
+Key Courses: ML, Cryptography, Algorithms, Networking
+
+Contact
+
+Stylish contact form with real-time validation
+
+Custom cursor and animation on form interactions
+
+Social icons: GitHub (bonifaze, onoyima), LinkedIn (onoyima-boniface)
+
+Emails: clintonfaze@gmail.com, onoyimab@veritas.edu.ng
+
+Phones: +234 816 843 8930, +234 812 021 2639
+
+Resume Section
+
+Button to download PDF resume
+
+Hover tooltip: “Click to download my CV”
+
+Optional Blog Section
+
+If no blog content, hide or show “Coming Soon”
+
+🧰 Recommended Stack:
+
+React.js or Next.js for frontend (with routing)
+
+Tailwind CSS + Framer Motion / GSAP for animations
+
+Custom Cursor Component
+
+Styled Components or SCSS for extra styling
+
+Responsive Design via media queries or Tailwind breakpoints
+
+Optional: Add Locomotive Scroll or Lenis for smooth scrolling
+
+🎨 Design Themes & Palette
+
+Dark mode with neon/gradient accents (purple, blue, green)
+
+Light mode with soft whites, shadows, subtle blues
+
+Well-lit card components with blurred background (glass effect)
+
+Smooth theme transitions with animated toggling
+
+This portfolio should visually prove that Boniface Chikwado Onoyima is an elite-level software developer who understands UX, animations, backend development, and frontend interactivity. It should feel alive, exciting, and professional — the kind of site that turns heads and lands jobs or freelance gigs instantly.
