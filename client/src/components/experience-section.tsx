@@ -22,7 +22,10 @@ function ExperienceItem({ title, company, description, period, icon, isLeft, gra
           {/* Left Content */}
           {isLeft && (
             <div className="w-1/2 pr-8 text-right">
-              <div className="glass rounded-xl p-6 card-tilt magnetic-hover" ref={ref}>
+              <div
+                className="glass rounded-xl p-6 card-tilt magnetic-hover"
+                ref={ref as React.RefObject<HTMLDivElement>}
+              >
                 <h3 className="text-xl font-bold mb-2">{title}</h3>
                 <h4 className={`font-semibold mb-3 ${color}`}>{company}</h4>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">{description}</p>
@@ -39,7 +42,10 @@ function ExperienceItem({ title, company, description, period, icon, isLeft, gra
           {/* Right Content */}
           {!isLeft && (
             <div className="w-1/2 pl-8">
-              <div className="glass rounded-xl p-6 card-tilt magnetic-hover" ref={ref}>
+              <div
+                className="glass rounded-xl p-6 card-tilt magnetic-hover"
+                ref={ref as React.RefObject<HTMLDivElement>}
+              >
                 <h3 className="text-xl font-bold mb-2">{title}</h3>
                 <h4 className={`font-semibold mb-3 ${color}`}>{company}</h4>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">{description}</p>

@@ -56,13 +56,17 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="order-1 lg:order-2" ref={rightRef}>
+          <div className="order-1 lg:order-2"  ref={rightRef}>
             <div className="relative">
               {/* Professional portrait placeholder */}
               <div className="glass rounded-2xl p-8 text-center floating-element">
-                <div className="w-64 h-64 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-500 via-blue-500 to-green-500 p-1">
-                  <div className="w-full h-full rounded-full bg-white dark:bg-gray-900 flex items-center justify-center">
-                    <User className="w-32 h-32 text-gray-400" />
+                <div className="w-64 h-57 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-500 via-blue-500 to-green-500 p-1">
+                  <div className="w-full h-full rounded-full bg-white dark:bg-gray-900 flex items-center justify-center overflow-hidden">
+                    <img
+                      src="/assets/me2.png"
+                      alt="Boniface Chikwado Onoyima"
+                      className="w-full h-full object-cover rounded-full"
+                    />
                   </div>
                 </div>
                 <h4 className="text-xl font-semibold mb-2">Boniface Chikwado Onoyima</h4>
