@@ -1,84 +1,124 @@
-import { User, Code, Laptop } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { useRef, useEffect, useState } from "react";
+import { Code, Laptop, User, Brain, Globe, Heart } from "lucide-react";
+import { SectionBackground } from "@/components/section-background";
+import { useScrollReveal, useMouseParallax } from "@/hooks/use-scroll-reveal";
+
+const profileImages = ["/assets/me2.png", "/assets/me22.jpeg"];
 
 export function AboutSection() {
-  const leftRef = useScrollAnimation();
-  const rightRef = useScrollAnimation();
+  const [imgIndex, setImgIndex] = useState(0);
+  const [imgFade, setImgFade] = useState(true);
+  const leftRef = useScrollReveal<HTMLDivElement>();
+  const rightRef = useScrollReveal<HTMLDivElement>();
+  const imgParallaxRef = useMouseParallax<HTMLDivElement>(0.03);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setImgFade(false);
+      setTimeout(() => {
+        setImgIndex((prev) => (prev + 1) % profileImages.length);
+        setImgFade(true);
+      }, 400);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const stats = [
+    { value: "5+", label: "Years Experience", color: "text-ember" },
+    { value: "20+", label: "Projects Done", color: "text-clay" },
+    { value: "99%", label: "ALX Distinction", color: "text-honey" },
+  ];
 
   return (
-    <section id="about" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold gradient-text mb-4">About Me</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded"></div>
+    <section id="about" className="relative py-28 overflow-hidden">
+      <SectionBackground variant="about" />
+
+      <div className="section-container">
+        <div className="text-center mb-16 reveal" ref={leftRef as React.RefObject<HTMLDivElement>}>
+          <p className="font-handwritten text-ember text-lg mb-2">Get to Know Me</p>
+          <h2 className="section-title">
+            About <span className="text-gradient-warm">Me</span>
+          </h2>
+          <div className="accent-line bg-gradient-ember mx-auto mt-4" />
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="order-2 lg:order-1" ref={leftRef}>
-            <div className="glass rounded-2xl p-8">
-              <h3 className="text-2xl font-bold mb-6 text-purple-400">Hello! I'm Boniface</h3>
-              <p className="text-lg mb-6 leading-relaxed">
-                I'm a passionate software developer with a strong foundation in backend engineering and
-                a keen eye for creating exceptional user experiences. With expertise spanning multiple
-                programming languages and frameworks, I thrive on solving complex problems and building
-                scalable solutions.
-              </p>
-              <p className="text-lg mb-6 leading-relaxed">
-                My journey in software development began with a curiosity for how things work, which has
-                evolved into a professional career focused on innovation, efficiency, and excellence.
-                I believe in writing clean, maintainable code and staying current with the latest
-                industry trends and best practices.
-              </p>
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div className="reveal-left" ref={leftRef as React.RefObject<HTMLDivElement>}>
+            <div className="card-warm hover-lift relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-br from-ember/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
-              {/* Skills Tags */}
-              <div className="flex flex-wrap gap-3 mb-8">
-                <span className="px-4 py-2 bg-gradient-to-r from-purple-500/20 to-blue-500/20 rounded-full text-sm font-medium border border-purple-500/30">Problem Solver</span>
-                <span className="px-4 py-2 bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-full text-sm font-medium border border-blue-500/30">Team Player</span>
-                <span className="px-4 py-2 bg-gradient-to-r from-green-500/20 to-purple-500/20 rounded-full text-sm font-medium border border-green-500/30">Innovation Focused</span>
-                <span className="px-4 py-2 bg-gradient-to-r from-purple-500/20 to-blue-500/20 rounded-full text-sm font-medium border border-purple-500/30">Detail Oriented</span>
-              </div>
+              <div className="relative z-10 space-y-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-ember flex items-center justify-center">
+                    <User className="w-5 h-5 text-ink" />
+                  </div>
+                  <h3 className="font-display text-2xl font-bold">
+                    Boniface <span className="text-ember">Chikwado</span> Onoyima
+                  </h3>
+                </div>
 
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold gradient-text">4+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Years Experience</div>
+                <p className="text-stone leading-relaxed text-lg">
+                  An ICT/Audio-Visual Technology Specialist and multi-talented software engineer with expertise in managing virtual conferencing systems, AV equipment setup, and building robust backend systems, intuitive frontends, and cross-platform applications. From PHP and Laravel to TypeScript and React, bridging modern and classic technologies to deliver scalable, maintainable solutions.
+                </p>
+
+                <p className="text-stone leading-relaxed">
+                  My work spans full-stack web development, academic portals, content management systems,
+                  hotel management software, conference support, and data visualization tools. I believe in clean code,
+                  clear communication, and creating experiences that feel effortless.
+                </p>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                  {["PHP & Laravel", "TypeScript & React", "Python", "Java", "C#", "Zoom/MS Teams", "AV Equipment", "Blade", "Tailwind"].map((skill) => (
+                    <span key={skill} className="tag-ember">
+                      {skill}
+                    </span>
+                  ))}
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold gradient-text">20+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Projects Completed</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold gradient-text">99.1%</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">ALX Distinction</div>
+
+                <div className="grid grid-cols-3 gap-4 pt-4">
+                  {stats.map((stat) => (
+                    <div key={stat.label} className="text-center p-4 rounded-xl bg-ink/50 border border-shadow">
+                      <div className={`text-3xl font-bold font-display ${stat.color}`}>{stat.value}</div>
+                      <div className="text-xs text-stone mt-1">{stat.label}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="order-1 lg:order-2"  ref={rightRef}>
-            <div className="relative">
-              {/* Professional portrait placeholder */}
-              <div className="glass rounded-2xl p-8 text-center floating-element">
-                <div className="w-64 h-57 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-500 via-blue-500 to-green-500 p-1">
-                  <div className="w-full h-full rounded-full bg-white dark:bg-gray-900 flex items-center justify-center overflow-hidden">
-                    <img
-                      src="/assets/me2.png"
-                      alt="Boniface Chikwado Onoyima"
-                      className="w-full h-full object-cover rounded-full"
-                    />
-                  </div>
+          <div className="reveal-right flex justify-center" ref={rightRef as React.RefObject<HTMLDivElement>}>
+            <div ref={imgParallaxRef as React.RefObject<HTMLDivElement>} className="relative will-change-transform">
+              <div className="relative w-[340px] h-[420px] sm:w-[380px] sm:h-[470px] lg:w-[420px] lg:h-[520px]">
+                <div className="absolute -inset-4 rounded-3xl bg-gradient-ember/10 animate-float-slow" />
+                <div className="absolute -inset-2 rounded-3xl bg-gradient-ember/20 animate-float" style={{ animationDelay: "0.5s" }} />
+                <div className="relative w-full h-full rounded-2xl bg-midnight overflow-hidden border-2 border-ember/20
+                  shadow-2xl shadow-ember/10">
+                  <img
+                    src={profileImages[imgIndex]}
+                    alt="Boniface Onoyima"
+                    className={`w-full h-full object-cover hover:scale-110 transition-all duration-1000 ${
+                      imgFade ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-midnight/30 via-transparent to-transparent" />
                 </div>
-                <h4 className="text-xl font-semibold mb-2">Boniface Chikwado Onoyima</h4>
-                <p className="text-purple-400 font-mono">Software Developer</p>
               </div>
 
-              {/* Floating Elements */}
-              <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center floating-element" style={{ animationDelay: '1s' }}>
-                <Code className="w-6 h-6 text-white" />
+              <div className="absolute -top-6 -right-6 w-16 h-16 rounded-2xl bg-gradient-ember rotate-12
+                flex items-center justify-center animate-float shadow-lg"
+                style={{ animationDelay: "1s" }}>
+                <Code className="w-7 h-7 text-ink" />
               </div>
-              <div className="absolute -bottom-4 -left-4 w-12 h-12 bg-gradient-to-r from-blue-500 to-green-500 rounded-full flex items-center justify-center floating-element" style={{ animationDelay: '2s' }}>
-                <Laptop className="w-6 h-6 text-white" />
+              <div className="absolute -bottom-4 -left-4 w-14 h-14 rounded-2xl bg-gradient-sage -rotate-6
+                flex items-center justify-center animate-float shadow-lg"
+                style={{ animationDelay: "2s" }}>
+                <Globe className="w-6 h-6 text-ink" />
+              </div>
+              <div className="absolute top-1/2 -right-8 w-12 h-12 rounded-full bg-gradient-clay
+                flex items-center justify-center animate-float shadow-lg"
+                style={{ animationDelay: "1.5s" }}>
+                <Brain className="w-6 h-6 text-ink" />
               </div>
             </div>
           </div>

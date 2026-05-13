@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81b29a" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#d4a373" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#g)"/>
+  <!-- Message/contact pattern -->
+  <circle cx="300" cy="350" r="40" fill="none" stroke="#81b29a" stroke-width="0.5" opacity="0.06"/>
+  <circle cx="500" cy="250" r="40" fill="none" stroke="#81b29a" stroke-width="0.5" opacity="0.06"/>
+  <circle cx="400" cy="500" r="40" fill="none" stroke="#81b29a" stroke-width="0.5" opacity="0.06"/>
+  <circle cx="1100" cy="450" r="40" fill="none" stroke="#d4a373" stroke-width="0.5" opacity="0.06"/>
+  <circle cx="950" cy="350" r="40" fill="none" stroke="#d4a373" stroke-width="0.5" opacity="0.06"/>
+  <circle cx="1050" cy="600" r="40" fill="none" stroke="#d4a373" stroke-width="0.5" opacity="0.06"/>
+  <!-- Connection lines -->
+  <line x1="340" y1="350" x2="460" y2="250" stroke="#81b29a" stroke-width="0.3" opacity="0.04"/>
+  <line x1="340" y1="350" x2="360" y2="500" stroke="#81b29a" stroke-width="0.3" opacity="0.04"/>
+  <line x1="460" y1="250" x2="360" y2="500" stroke="#81b29a" stroke-width="0.3" opacity="0.04"/>
+  <line x1="1060" y1="450" x2="910" y2="350" stroke="#d4a373" stroke-width="0.3" opacity="0.04"/>
+  <line x1="1060" y1="450" x2="1010" y2="600" stroke="#d4a373" stroke-width="0.3" opacity="0.04"/>
+  <line x1="910" y1="350" x2="1010" y2="600" stroke="#d4a373" stroke-width="0.3" opacity="0.04"/>
+  <!-- Handwritten email text -->
+  <text x="100" y="750" font-family="Architects Daughter, cursive" font-size="24"
+    fill="#81b29a" opacity="0.04">hello@boniface.dev</text>
+  <text x="900" y="800" font-family="Architects Daughter, cursive" font-size="20"
+    fill="#d4a373" opacity="0.03">let's work together</text>
+</svg>

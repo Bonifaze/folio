@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2cc8f" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#d4a373" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#g)"/>
+  <!-- Vertical name watermark -->
+  <text x="80" y="450" text-anchor="middle" dominant-baseline="central"
+    font-family="Playfair Display, serif" font-size="60" font-weight="700"
+    fill="#f2cc8f" opacity="0.04" transform="rotate(-90, 80, 450)">ONOYIMA</text>
+  <text x="1360" y="450" text-anchor="middle" dominant-baseline="central"
+    font-family="Playfair Display, serif" font-size="60" font-weight="700"
+    fill="#d4a373" opacity="0.04" transform="rotate(90, 1360, 450)">BONIFACE</text>
+  <!-- Grid frames -->
+  <rect x="150" y="150" width="400" height="300" rx="8" fill="none" stroke="#f2cc8f" stroke-width="0.5" opacity="0.05"/>
+  <rect x="165" y="165" width="370" height="270" rx="6" fill="none" stroke="#d4a373" stroke-width="0.3" opacity="0.04"/>
+  <rect x="850" y="400" width="400" height="300" rx="8" fill="none" stroke="#f2cc8f" stroke-width="0.5" opacity="0.05"/>
+  <rect x="865" y="415" width="370" height="270" rx="6" fill="none" stroke="#d4a373" stroke-width="0.3" opacity="0.04"/>
+  <!-- Cross lines -->
+  <line x1="0" y1="300" x2="1440" y2="300" stroke="#f2cc8f" stroke-width="0.3" opacity="0.04"/>
+  <line x1="0" y1="600" x2="1440" y2="600" stroke="#d4a373" stroke-width="0.3" opacity="0.04"/>
+</svg>

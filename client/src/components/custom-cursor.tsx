@@ -1,41 +1,78 @@
-import { useEffect, useState } from "react";
-import { useCursor } from "@/hooks/use-cursor";
+import { useEffect, useState, useCallback } from "react";
 
 export function CustomCursor() {
-  const { mousePosition, isHovering } = useCursor();
-  const [followerPosition, setFollowerPosition] = useState({ x: 0, y: 0 });
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [follower, setFollower] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+
+  const handleMouse = useCallback((e: MouseEvent) => {
+    setPos({ x: e.clientX, y: e.clientY });
+  }, []);
+
+  const handleEnter = useCallback(() => setIsHovering(true), []);
+  const handleLeave = useCallback(() => setIsHovering(false), []);
 
   useEffect(() => {
-    const animateFollower = () => {
-      setFollowerPosition((prev) => ({
-        x: prev.x + (mousePosition.x - prev.x) * 0.15,
-        y: prev.y + (mousePosition.y - prev.y) * 0.15,
-      }));
-      requestAnimationFrame(animateFollower);
+    setIsVisible(true);
+    document.addEventListener("mousemove", handleMouse);
+
+    const observer = new MutationObserver(() => {
+      document.querySelectorAll("button, a, input, textarea, [data-hover]").forEach((el) => {
+        el.addEventListener("mouseenter", handleEnter);
+        el.addEventListener("mouseleave", handleLeave);
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouse);
+      observer.disconnect();
     };
-
-    const animationId = requestAnimationFrame(animateFollower);
-    return () => cancelAnimationFrame(animationId);
-  }, [mousePosition]);
+  }, [handleMouse, handleEnter, handleLeave]);
 
   useEffect(() => {
-    document.body.classList.toggle("cursor-hover", isHovering);
-  }, [isHovering]);
+    let raf: number;
+    const animate = () => {
+      setFollower((prev) => ({
+        x: prev.x + (pos.x - prev.x) * 0.12,
+        y: prev.y + (pos.y - prev.y) * 0.12,
+      }));
+      raf = requestAnimationFrame(animate);
+    };
+    raf = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(raf);
+  }, [pos]);
+
+  if (!isVisible) return null;
 
   return (
     <>
       <div
-        className="custom-cursor"
+        className="fixed pointer-events-none z-[9999] mix-blend-difference"
         style={{
-          left: `${mousePosition.x}px`,
-          top: `${mousePosition.y}px`,
+          left: pos.x - 4,
+          top: pos.y - 4,
+          width: 8,
+          height: 8,
+          borderRadius: "50%",
+          background: "#d4a373",
+          transition: "width 0.3s, height 0.3s, background 0.3s",
+          transform: isHovering ? "scale(2.5)" : "scale(1)",
         }}
       />
       <div
-        className="cursor-follower"
+        className="fixed pointer-events-none z-[9998]"
         style={{
-          left: `${followerPosition.x}px`,
-          top: `${followerPosition.y}px`,
+          left: follower.x - 20,
+          top: follower.y - 20,
+          width: 40,
+          height: 40,
+          borderRadius: "50%",
+          border: "1.5px solid rgba(212, 163, 115, 0.3)",
+          transition: "all 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s",
+          transform: isHovering ? "scale(1.5)" : "scale(1)",
+          borderColor: isHovering ? "rgba(212, 163, 115, 0.6)" : "rgba(212, 163, 115, 0.3)",
         }}
       />
     </>

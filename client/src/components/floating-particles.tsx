@@ -2,58 +2,67 @@ import { useEffect, useState } from "react";
 
 interface Particle {
   id: number;
-  left: string;
+  x: string;
   delay: string;
-  duration: string;
+  size: number;
+  opacity: number;
 }
 
 export function FloatingParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    // Create initial particles
-    const initialParticles = Array.from({ length: 9 }, (_, i) => ({
+    const initial = Array.from({ length: 15 }, (_, i) => ({
       id: i,
-      left: `${(i + 1) * 10}%`,
-      delay: `${i * 0.5}s`,
-      duration: `${8 + Math.random() * 4}s`,
+      x: `${Math.random() * 100}%`,
+      delay: `${i * 0.4}s`,
+      size: 2 + Math.random() * 3,
+      opacity: 0.2 + Math.random() * 0.3,
     }));
+    setParticles(initial);
 
-    setParticles(initialParticles);
-
-    // Create new particles periodically
     const interval = setInterval(() => {
-      const newParticle: Particle = {
+      const p: Particle = {
         id: Date.now(),
-        left: `${Math.random() * 100}%`,
-        delay: `${Math.random() * 8}s`,
-        duration: `${8 + Math.random() * 4}s`,
+        x: `${Math.random() * 100}%`,
+        delay: "0s",
+        size: 2 + Math.random() * 3,
+        opacity: 0.2 + Math.random() * 0.3,
       };
-
-      setParticles((prev) => [...prev, newParticle]);
-
-      // Remove old particles
+      setParticles((prev) => [...prev, p]);
       setTimeout(() => {
-        setParticles((prev) => prev.filter((p) => p.id !== newParticle.id));
-      }, 12000);
-    }, 2000);
+        setParticles((prev) => prev.filter((x) => x.id !== p.id));
+      }, 10000);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      {particles.map((particle) => (
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
+      {particles.map((p) => (
         <div
-          key={particle.id}
-          className="particle"
+          key={p.id}
+          className="absolute rounded-full"
           style={{
-            left: particle.left,
-            animationDelay: particle.delay,
-            animationDuration: particle.duration,
+            left: p.x,
+            bottom: "-10px",
+            width: p.size,
+            height: p.size,
+            background: "rgba(212, 163, 115, 0.4)",
+            animation: `particle-float ${6 + Math.random() * 4}s linear ${p.delay} infinite`,
+            opacity: p.opacity,
           }}
         />
       ))}
+      <style>{`
+        @keyframes particle-float {
+          0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+          10% { opacity: 1; }
+          90% { opacity: 0.3; }
+          100% { transform: translateY(-120vh) translateX(${Math.random() > 0.5 ? "" : "-"}50px) scale(0.5); opacity: 0; }
+        }
+      `}</style>
     </div>
   );
 }

@@ -1,253 +1,233 @@
-import { Mail, Phone, MapPin, Github, Linkedin, NotebookPen } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { useState } from "react";
+import { Mail, Phone, MapPin, Github, Linkedin, Send, Loader2, MessageCircle, Instagram } from "lucide-react";
+import { SectionBackground } from "@/components/section-background";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
-const contactSchema = z.object({
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
-  email: z.string().email("Please enter a valid email address"),
-  subject: z.string().min(1, "Subject is required"),
-  message: z.string().min(10, "Message must be at least 10 characters long"),
-});
+const contactInfo = [
+  {
+    icon: <Phone className="w-5 h-5" />,
+    label: "Phone",
+    value: "+234 816 843 8930",
+    href: "tel:+2348168438930",
+    gradient: "bg-gradient-clay",
+  },
+  {
+    icon: <MessageCircle className="w-5 h-5" />,
+    label: "WhatsApp",
+    value: "+234 816 843 8930",
+    href: "https://wa.me/2348168438930",
+    gradient: "bg-gradient-sage",
+  },
+  {
+    icon: <Mail className="w-5 h-5" />,
+    label: "Email",
+    value: "clintonfaze@gmail.com",
+    href: "mailto:clintonfaze@gmail.com",
+    gradient: "bg-gradient-ember",
+  },
+  {
+    icon: <MapPin className="w-5 h-5" />,
+    label: "Location",
+    value: "Nigeria \u00B7 Open to Remote",
+    gradient: "bg-gradient-sage",
+  },
+];
 
-type ContactFormData = z.infer<typeof contactSchema>;
+const socialLinks = [
+  { icon: <Github className="w-6 h-6" />, href: "https://github.com/bonifaze", label: "GitHub", color: "hover:text-ember" },
+  { icon: <Github className="w-6 h-6" />, href: "https://github.com/onoyima", label: "GitHub Alt", color: "hover:text-clay" },
+  { icon: <Linkedin className="w-6 h-6" />, href: "https://linkedin.com/in/boniface-onoyima-47b764287", label: "LinkedIn", color: "hover:text-sage" },
+  { icon: <MessageCircle className="w-6 h-6" />, href: "https://wa.me/2348168438930", label: "WhatsApp", color: "hover:text-ember" },
+  { icon: <Instagram className="w-6 h-6" />, href: "https://instagram.com/clintonfaze", label: "Instagram", color: "hover:text-clay" },
+];
 
 export function ContactSection() {
-  const { toast } = useToast();
-  const leftRef = useScrollAnimation();
-  const rightRef = useScrollAnimation();
-
-  const form = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  const onSubmit = async (data: ContactFormData) => {
+  const leftRef = useScrollReveal<HTMLDivElement>();
+  const rightRef = useScrollReveal<HTMLDivElement>();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    setSending(true);
+
     try {
-      // Here you would typically send the data to your backend
-      console.log("Contact form data:", data);
-      
-      toast({
-        title: "Message sent successfully!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
+      await fetch("https://formsubmit.co/ajax/d78f70eac7f8b977061107ba187a1ce5", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(formData),
       });
-      
-      form.reset();
-    } catch (error) {
-      toast({
-        title: "Error sending message",
-        description: "Please try again or contact me directly via email.",
-        variant: "destructive",
-      });
+      setSent(true);
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      window.open(`mailto:clintonfaze@gmail.com?subject=${encodeURIComponent(formData.subject || "Portfolio Inquiry")}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`);
+    } finally {
+      setSending(false);
     }
   };
 
   return (
-    <section id="contact" className="py-20 bg-gray-50 dark:bg-gray-800/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold gradient-text mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded"></div>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mt-6">
-            Let's collaborate on your next project
-          </p>
+    <section id="contact" className="relative py-28 overflow-hidden">
+      <SectionBackground variant="contact" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/90 to-ink pointer-events-none" />
+
+      <div className="section-container relative z-10">
+        <div className="text-center mb-20 reveal" ref={leftRef as React.RefObject<HTMLDivElement>}>
+          <p className="font-handwritten text-sage text-lg mb-2">Let's Connect</p>
+          <h2 className="section-title">
+            Get In <span className="text-gradient-warm">Touch</span>
+          </h2>
+          <div className="accent-line bg-gradient-sage mx-auto mt-4" />
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Contact Information */}
-          <div className="space-y-8" ref={leftRef}>
-            <div>
-              <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4 magnetic-hover p-4 glass rounded-xl">
-                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-white" />
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+          <div className="lg:col-span-2 space-y-8 reveal-left" ref={leftRef as React.RefObject<HTMLDivElement>}>
+            <div className="space-y-6">
+              {contactInfo.map((info) => (
+                <div key={info.label} className="card-warm flex items-center gap-4 group hover-lift">
+                  <div className={`w-14 h-14 rounded-2xl ${info.gradient} flex items-center justify-center shrink-0
+                    transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6`}>
+                    {info.icon}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-purple-400">Email</h4>
-                    <p className="text-gray-600 dark:text-gray-300">clintonfaze@gmail.com</p>
-                    <p className="text-gray-600 dark:text-gray-300">onoyimab@veritas.edu.ng</p>
+                    <h4 className="text-xs text-stone/60 font-medium uppercase tracking-wider">{info.label}</h4>
+                    {info.href ? (
+                      <a href={info.href} className="text-parchment hover:text-ember transition-colors duration-300 text-sm">
+                        {info.value}
+                      </a>
+                    ) : (
+                      <p className="text-parchment text-sm">{info.value}</p>
+                    )}
                   </div>
                 </div>
-
-                <div className="flex items-start space-x-4 magnetic-hover p-4 glass rounded-xl">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-green-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-blue-400">Phone</h4>
-                    <p className="text-gray-600 dark:text-gray-300">+234 816 843 8930</p>
-                    <p className="text-gray-600 dark:text-gray-300">+234 812 021 2639</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4 magnetic-hover p-4 glass rounded-xl">
-                  <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-green-400">Location</h4>
-                    <p className="text-gray-600 dark:text-gray-300">Nigeria</p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Available for remote work worldwide</p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
 
-            {/* Social Links */}
             <div>
-              <h3 className="text-2xl font-bold mb-6">Connect With Me</h3>
-              <div className="flex space-x-4">
-                <a
-                  href="https://github.com/bonifaze"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="magnetic-hover p-4 glass rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300"
-                >
-                  <Github className="w-8 h-8 text-purple-400" />
-                </a>
-                <a
-                  href="https://github.com/onoyima"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="magnetic-hover p-4 glass rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300"
-                >
-                  <Github className="w-8 h-8 text-blue-400" />
-                </a>
-                <a
-                  href="https://linkedin.com/in/onoyima-boniface"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="magnetic-hover p-4 glass rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300"
-                >
-                  <Linkedin className="w-8 h-8 text-green-400" />
-                </a>
-                <a
-                  href="mailto:clintonfaze@gmail.com"
-                  className="magnetic-hover p-4 glass rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300"
-                >
-                  <Mail className="w-8 h-8 text-pink-400" />
-                </a>
+              <h3 className="font-display text-xl font-bold mb-6">
+                Connect <span className="text-gradient-warm">With Me</span>
+              </h3>
+              <div className="flex gap-4">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-14 h-14 rounded-2xl bg-midnight border border-shadow flex items-center justify-center
+                      text-stone ${link.color} transition-all duration-500 hover:scale-110 hover:border-ember/30 hover-lift`}
+                    title={link.label}
+                  >
+                    {link.icon}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="glass rounded-xl p-8" ref={rightRef}>
-            <h3 className="text-2xl font-bold mb-6">Send Message</h3>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <FormField
-                    control={form.control}
-                    name="firstName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>First Name *</FormLabel>
-                        <FormControl>
-                          <Input 
-                            {...field} 
-                            className="magnetic-hover bg-white/10 border-gray-300/20 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="lastName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Last Name *</FormLabel>
-                        <FormControl>
-                          <Input 
-                            {...field} 
-                            className="magnetic-hover bg-white/10 border-gray-300/20 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+          <div className="lg:col-span-3 reveal-right" ref={rightRef as React.RefObject<HTMLDivElement>}>
+            <form onSubmit={handleSubmit} className="card-warm space-y-6">
+              {sent ? (
+                <div className="text-center py-16 space-y-4">
+                  <div className="w-20 h-20 rounded-full bg-gradient-sage flex items-center justify-center mx-auto animate-scale-in">
+                    <span className="text-4xl text-ink font-bold">✓</span>
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-sage">Thank You!</h3>
+                  <p className="text-stone">Your message has been sent. I'll get back to you soon.</p>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="text-ember hover:text-clay transition-colors text-sm underline underline-offset-4"
+                  >
+                    Send another message
+                  </button>
                 </div>
+              ) : (
+                <>
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-stone mb-2">Name *</label>
+                      <input
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
+                        className="w-full bg-ink/50 border border-shadow rounded-xl px-5 py-3.5 text-parchment
+                          placeholder-stone/40 focus:outline-none focus:border-ember/50 focus:ring-2 focus:ring-ember/10
+                          transition-all duration-500"
+                        placeholder="Your name"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-stone mb-2">Email *</label>
+                      <input
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
+                        className="w-full bg-ink/50 border border-shadow rounded-xl px-5 py-3.5 text-parchment
+                          placeholder-stone/40 focus:outline-none focus:border-ember/50 focus:ring-2 focus:ring-ember/10
+                          transition-all duration-500"
+                        placeholder="your@email.com"
+                        required
+                      />
+                    </div>
+                  </div>
 
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email *</FormLabel>
-                      <FormControl>
-                        <Input 
-                          {...field} 
-                          type="email"
-                          className="magnetic-hover bg-white/10 border-gray-300/20 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                  <div>
+                    <label className="block text-sm font-medium text-stone mb-2">Subject</label>
+                    <input
+                      type="text"
+                      value={formData.subject}
+                      onChange={(e) => setFormData((p) => ({ ...p, subject: e.target.value }))}
+                      className="w-full bg-ink/50 border border-shadow rounded-xl px-5 py-3.5 text-parchment
+                        placeholder-stone/40 focus:outline-none focus:border-ember/50 focus:ring-2 focus:ring-ember/10
+                        transition-all duration-500"
+                      placeholder="What's this about?"
+                    />
+                  </div>
 
-                <FormField
-                  control={form.control}
-                  name="subject"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Subject *</FormLabel>
-                      <FormControl>
-                        <Input 
-                          {...field} 
-                          className="magnetic-hover bg-white/10 border-gray-300/20 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                  <div>
+                    <label className="block text-sm font-medium text-stone mb-2">Message *</label>
+                    <textarea
+                      rows={5}
+                      value={formData.message}
+                      onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
+                      className="w-full bg-ink/50 border border-shadow rounded-xl px-5 py-3.5 text-parchment
+                        placeholder-stone/40 focus:outline-none focus:border-ember/50 focus:ring-2 focus:ring-ember/10
+                        transition-all duration-500 resize-none"
+                      placeholder="Tell me about your project..."
+                      required
+                    />
+                  </div>
 
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Message *</FormLabel>
-                      <FormControl>
-                        <Textarea 
-                          {...field} 
-                          rows={5}
-                          className="magnetic-hover bg-white/10 border-gray-300/20 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300 resize-none"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <Button 
-                  type="submit" 
-                  className="w-full magnetic-hover px-8 py-4 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg text-white font-semibold hover:shadow-2xl hover:shadow-purple-500/25 transition-all duration-300 hover:scale-105"
-                  disabled={form.formState.isSubmitting}
-                >
-                  <NotebookPen className="w-5 h-5 mr-2" />
-                  {form.formState.isSubmitting ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </Form>
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="btn-primary w-full justify-center group"
+                  >
+                    {sending ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-5 h-5 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                        Send Message
+                      </>
+                    )}
+                  </button>
+                </>
+              )}
+            </form>
           </div>
         </div>
       </div>

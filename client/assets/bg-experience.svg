@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4a373" stop-opacity="0.06"/>
+      <stop offset="50%" stop-color="#e07a5f" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#f2cc8f" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#g)"/>
+  <!-- Timeline -->
+  <line x1="720" y1="0" x2="720" y2="900" stroke="#d4a373" stroke-width="1" opacity="0.08"/>
+  <!-- Dots along timeline -->
+  <circle cx="720" cy="150" r="8" fill="#d4a373" opacity="0.08"/>
+  <circle cx="720" cy="350" r="8" fill="#e07a5f" opacity="0.08"/>
+  <circle cx="720" cy="550" r="8" fill="#f2cc8f" opacity="0.08"/>
+  <circle cx="720" cy="750" r="8" fill="#81b29a" opacity="0.08"/>
+  <!-- Connecting curves -->
+  <path d="M520,150 Q620,130 720,150 Q820,170 920,150" fill="none" stroke="#d4a373" stroke-width="0.5" opacity="0.05"/>
+  <path d="M520,350 Q620,330 720,350 Q820,370 920,350" fill="none" stroke="#e07a5f" stroke-width="0.5" opacity="0.05"/>
+  <path d="M520,550 Q620,530 720,550 Q820,570 920,550" fill="none" stroke="#f2cc8f" stroke-width="0.5" opacity="0.05"/>
+  <path d="M520,750 Q620,730 720,750 Q820,770 920,750" fill="none" stroke="#81b29a" stroke-width="0.5" opacity="0.05"/>
+  <!-- Floating dots -->
+  <circle cx="300" cy="200" r="3" fill="#d4a373" opacity="0.06"/>
+  <circle cx="1100" cy="400" r="2" fill="#e07a5f" opacity="0.06"/>
+  <circle cx="400" cy="600" r="3" fill="#f2cc8f" opacity="0.06"/>
+  <circle cx="1000" cy="250" r="2" fill="#81b29a" opacity="0.06"/>
+</svg>

@@ -1,125 +1,118 @@
-import { Code, Layers, Wrench, Brain } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { Code, Database, Layout, Terminal, Globe, Cpu } from "lucide-react";
+import { SectionBackground } from "@/components/section-background";
+import { useScrollReveal, useCountUp } from "@/hooks/use-scroll-reveal";
 
-interface SkillBarProps {
-  skill: string;
-  percentage: number;
-  color: string;
-}
+const skillCategories = [
+  {
+    icon: <Terminal className="w-6 h-6" />,
+    title: "Languages",
+    gradient: "bg-gradient-ember",
+    color: "text-ember",
+    skills: [
+      { name: "TypeScript / JavaScript", level: 95 },
+      { name: "PHP", level: 92 },
+      { name: "Python", level: 85 },
+      { name: "C# / ASP.NET", level: 78 },
+      { name: "Java", level: 72 },
+    ],
+  },
+  {
+    icon: <Layout className="w-6 h-6" />,
+    title: "Frontend",
+    gradient: "bg-gradient-clay",
+    color: "text-clay",
+    skills: [
+      { name: "React / Next.js", level: 90 },
+      { name: "HTML / CSS / SCSS", level: 95 },
+      { name: "Blade / Tailwind", level: 92 },
+      { name: "Vue.js", level: 70 },
+    ],
+  },
+  {
+    icon: <Database className="w-6 h-6" />,
+    title: "Backend & DB",
+    gradient: "bg-gradient-sage",
+    color: "text-sage",
+    skills: [
+      { name: "Laravel / PHP Frameworks", level: 92 },
+      { name: "Django / Flask", level: 85 },
+      { name: "Node.js / Express", level: 82 },
+      { name: "MySQL / PostgreSQL", level: 88 },
+      { name: "REST / GraphQL APIs", level: 85 },
+    ],
+  },
+  {
+    icon: <Cpu className="w-6 h-6" />,
+    title: "Concepts & Tools",
+    gradient: "bg-gradient-honey",
+    color: "text-honey",
+    skills: [
+      { name: "Git / GitHub / CI", level: 92 },
+      { name: "Docker / DevOps", level: 78 },
+      { name: "Linux / LAMP Stack", level: 88 },
+      { name: "Machine Learning", level: 75 },
+      { name: "System Architecture", level: 82 },
+    ],
+  },
+];
 
-function SkillBar({ skill, percentage, color }: SkillBarProps) {
+function SkillBar({ name, level, index, gradient, color }: {
+  name: string; level: number; index: number; gradient: string; color: string;
+}) {
+  const { count, ref } = useCountUp(level);
+  const cardRef = useScrollReveal<HTMLDivElement>();
+
   return (
-    <div>
-      <div className="flex justify-between mb-2">
-        <span className="text-sm font-medium">{skill}</span>
-        <span className={`text-sm ${color}`}>{percentage}%</span>
+    <div ref={cardRef as React.RefObject<HTMLDivElement>} className="reveal" style={{ transitionDelay: `${index * 0.08}s` }}>
+      <div className="flex justify-between items-center mb-1.5">
+        <span className="text-sm font-medium">{name}</span>
+        <span className={`text-sm font-mono font-bold ${color}`} ref={ref}>{count}%</span>
       </div>
-      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 skill-bar">
-        <div
-          className={`h-2 rounded-full bg-gradient-to-r ${color === 'text-purple-400' ? 'from-purple-500 to-blue-500' :
-            color === 'text-blue-400' ? 'from-blue-500 to-green-500' :
-              color === 'text-green-400' ? 'from-green-500 to-purple-500' :
-                'from-purple-500 to-blue-500'
-            }`}
-          style={{ width: `${percentage}%` }}
-        ></div>
-      </div>
-    </div>
-  );
-}
-
-interface SkillCategoryProps {
-  icon: React.ReactNode;
-  title: string;
-  skills: Array<{ name: string; percentage: number; color: string }>;
-  gradient: string;
-}
-
-function SkillCategory({ icon, title, skills, gradient }: SkillCategoryProps) {
-  const ref = useScrollAnimation();
-
-  return (
-    <div className="glass rounded-xl p-6 card-tilt magnetic-hover" ref={ref}>
-      <div className="text-center mb-6">
-        <div className={`w-16 h-16 ${gradient} rounded-full flex items-center justify-center mx-auto mb-4`}>
-          {icon}
-        </div>
-        <h3 className="text-xl font-bold">{title}</h3>
-      </div>
-      <div className="space-y-4">
-        {skills.map((skill) => (
-          <SkillBar
-            key={skill.name}
-            skill={skill.name}
-            percentage={skill.percentage}
-            color={skill.color}
-          />
-        ))}
+      <div className="w-full h-2 bg-muted/50 rounded-full overflow-hidden">
+        <div className={`h-full rounded-full ${gradient} transition-all duration-1000`}
+          style={{ width: `${count}%`, transition: "width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)" }} />
       </div>
     </div>
   );
 }
 
 export function SkillsSection() {
+  const titleRef = useScrollReveal<HTMLDivElement>();
+
   return (
-    <section id="skills" className="py-20 bg-gray-50 dark:bg-gray-800/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold gradient-text mb-4">Technical Skills</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded"></div>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mt-6">
-            Expertise across multiple technologies and frameworks
+    <section id="skills" className="relative py-28 overflow-hidden">
+      <SectionBackground variant="skills" />
+
+      <div className="section-container relative z-10">
+        <div className="text-center mb-20 reveal" ref={titleRef as React.RefObject<HTMLDivElement>}>
+          <p className="font-handwritten text-sage text-lg mb-2">My Expertise</p>
+          <h2 className="section-title font-display text-5xl sm:text-6xl lg:text-7xl font-bold mb-4">
+            Technical <span className="text-gradient-warm">Skills</span>
+          </h2>
+          <div className="accent-line mx-auto mt-4" />
+          <p className="text-stone mt-6 max-w-2xl mx-auto text-lg">
+            A versatile technology stack spanning TypeScript, PHP, C#, Python, and everything in between.
+            Full-stack architect comfortable from database to deployment.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <SkillCategory
-            icon={<Code className="w-8 h-8 text-white" />}
-            title="Languages"
-            gradient="bg-gradient-to-br from-purple-500 to-blue-500"
-            skills={[
-              { name: "Python", percentage: 95, color: "text-purple-400" },
-              { name: "JavaScript", percentage: 90, color: "text-purple-400" },
-              { name: "C", percentage: 85, color: "text-purple-400" },
-              { name: "SQL", percentage: 88, color: "text-purple-400" },
-            ]}
-          />
-
-          <SkillCategory
-            icon={<Layers className="w-8 h-8 text-white" />}
-            title="Frameworks"
-            gradient="bg-gradient-to-br from-blue-500 to-green-500"
-            skills={[
-              { name: "Django", percentage: 92, color: "text-blue-400" },
-              { name: "Flask", percentage: 87, color: "text-blue-400" },
-              { name: "React", percentage: 85, color: "text-blue-400" },
-              { name: "FastAPI", percentage: 83, color: "text-blue-400" },
-            ]}
-          />
-
-          <SkillCategory
-            icon={<Wrench className="w-8 h-8 text-white" />}
-            title="Tools"
-            gradient="bg-gradient-to-br from-green-500 to-purple-500"
-            skills={[
-              { name: "Git", percentage: 95, color: "text-green-400" },
-              { name: "Docker", percentage: 80, color: "text-green-400" },
-              { name: "AWS", percentage: 75, color: "text-green-400" },
-              { name: "Linux", percentage: 90, color: "text-green-400" },
-            ]}
-          />
-
-          <SkillCategory
-            icon={<Brain className="w-8 h-8 text-white" />}
-            title="Concepts"
-            gradient="bg-gradient-to-br from-purple-500 to-green-500"
-            skills={[
-              { name: "Algorithms", percentage: 90, color: "text-purple-400" },
-              { name: "Machine Learning", percentage: 78, color: "text-purple-400" },
-              { name: "Cryptography", percentage: 82, color: "text-purple-400" },
-              { name: "Networking", percentage: 85, color: "text-purple-400" },
-            ]}
-          />
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          {skillCategories.map((cat, i) => (
+            <div key={cat.title} className="card-warm hover-lift group">
+              <div className="flex items-center gap-4 mb-8">
+                <div className={`w-14 h-14 rounded-2xl ${cat.gradient} flex items-center justify-center
+                  transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6`}>
+                  {cat.icon}
+                </div>
+                <h3 className={`font-display text-xl font-bold ${cat.color}`}>{cat.title}</h3>
+              </div>
+              <div className="space-y-4">
+                {cat.skills.map((skill, j) => (
+                  <SkillBar key={skill.name} {...skill} index={j} gradient={cat.gradient} color={cat.color} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

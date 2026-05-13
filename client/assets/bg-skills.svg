@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <text x="50" y="55" text-anchor="middle" dominant-baseline="central"
+        font-family="Playfair Display, serif" font-size="14" fill="#81b29a" opacity="0.08">B</text>
+    </pattern>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81b29a" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#5a7a6a" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#g)"/>
+  <rect width="1440" height="900" fill="url(#grid)"/>
+  <!-- Hexagon shapes -->
+  <polygon points="720,100 820,150 820,250 720,300 620,250 620,150" fill="none" stroke="#81b29a" stroke-width="0.5" opacity="0.06"/>
+  <polygon points="720,140 790,175 790,225 720,260 650,225 650,175" fill="none" stroke="#5a7a6a" stroke-width="0.3" opacity="0.05"/>
+  <polygon points="200,700 300,650 400,700 400,800 300,850 200,800" fill="none" stroke="#81b29a" stroke-width="0.4" opacity="0.04"/>
+  <polygon points="1100,600 1200,550 1300,600 1300,700 1200,750 1100,700" fill="none" stroke="#5a7a6a" stroke-width="0.4" opacity="0.04"/>
+</svg>
